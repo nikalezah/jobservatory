@@ -2,19 +2,38 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
-  Outlet,
 } from "@tanstack/react-router";
-import { HomePage } from "./routes/home";
+import { AppLayout } from "./components/app-layout";
+import { RunsPage } from "./routes/runs";
+import { SearchPage } from "./routes/search";
+import { VacanciesPage, vacanciesSearchSchema } from "./routes/vacancies";
 
-const rootRoute = createRootRoute({ component: Outlet });
+const rootRoute = createRootRoute({ component: AppLayout });
 
-const homeRoute = createRoute({
+const vacanciesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  component: HomePage,
+  validateSearch: vacanciesSearchSchema,
+  component: VacanciesPage,
 });
 
-const routeTree = rootRoute.addChildren([homeRoute]);
+const searchRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/search",
+  component: SearchPage,
+});
+
+const runsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/runs",
+  component: RunsPage,
+});
+
+const routeTree = rootRoute.addChildren([
+  vacanciesRoute,
+  searchRoute,
+  runsRoute,
+]);
 
 export const router = createRouter({ routeTree });
 
